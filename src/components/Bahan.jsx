@@ -5,7 +5,7 @@ const Bahan = ({ text, lang }) => {
 
   return (
     <section className="py-10 md:py-32 bg-background-light" id="materials">
-      <div className="max-w-7xl mx-auto px-12 lg:px-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="flex flex-col md:flex-row gap-20 items-center">
 
           {/* Text */}

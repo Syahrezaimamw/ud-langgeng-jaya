@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
-
+import hero1 from '../assets/images/hero1.png';
+import hero2 from '../assets/images/hero2.jpg';
+import hero3 from '../assets/images/hero3.jpg';
 const Hero = ({ text, lang }) => {
   const images = [
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDLIzJoO6wVbpEwd2ruswsrdXsgeK1QZRmAVTmiDOAvB2v7uW8rNiufQNCKtDLG4cycgbn9mXKDpFNOdZ5j_QPP4wnPEp1opqp6qvwcwJtQe-cinz2e-hyPV85QQwVvM5Z9I4wV7HpJ4mH0DJMeJLWBqbSXXyX_KnAda0gDRphVzHrU9A3icKGnKrHTwFhiQTKZoDI8eWZro_dkD7kALClWgEUp210NYL794O2gz8clHashB1R1m0tLWmPigMAnQ0iS_rYG_Z0e8C8",
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
-    "https://images.unsplash.com/photo-1556912167-f556f1f39df3",
+      hero1,
+      hero2,
+      hero3
   ];
 
   const [currentImage, setCurrentImage] = useState(0);
@@ -24,8 +26,8 @@ const Hero = ({ text, lang }) => {
   }, []);
 
   return (
-    <section className="relative mt-11 md:mt-24 flex flex-col justify-center overflow-hidden bg-off-white">
-      <div className="container mx-auto px-12 lg:px-24 flex justify-between gap-16 items-center">
+    <section id="home" className="relative mt-11 md:mt-24 flex flex-col justify-center overflow-hidden bg-off-white">
+      <div className="container mx-auto px-6 lg:px-24 flex justify-between gap-16 items-center">
         
         {/* Text */}
         <div className="max-w-xl py-20">

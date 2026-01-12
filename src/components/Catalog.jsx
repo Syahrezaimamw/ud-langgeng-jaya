@@ -39,7 +39,7 @@ const Catalog = ({ text, lang }) => {
       {/* Background Overlay */}
       <div className="absolute inset-0 bg-bookmatch-overlay pointer-events-none opacity-40"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-12 lg:px-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-6">
           <div>

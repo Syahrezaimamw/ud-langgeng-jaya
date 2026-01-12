@@ -50,20 +50,23 @@ const App = () => {
     setLang((prev) => (prev === "id" ? "en" : "id"));
   };
 
-  const textnav = {
-    id: {
-      portfolio: "Hasil Pengerjaan",
-      process: "Proses",
-      materials: "Bahan-bahan",
-      button: "ENG",
-    },
-    en: {
-      portfolio: "Portfolio",
-      process: "Process",
-      materials: "Materials",
-      button: "ID",
-    },
-  };
+ const textnav = {
+  id: {
+    home: "Beranda",
+    process: "Proses",
+    portfolio: "Hasil Pengerjaan",
+    materials: "Bahan-bahan",
+    button: "ENG",
+  },
+  en: {
+    home: "Home",
+    process: "Process",
+    portfolio: "Portfolio",
+    materials: "Materials",
+    button: "ID",
+  },
+};
+
   const texthero = {
     id: {
       tagline: "Bengkel Kusen & Furnitur",
