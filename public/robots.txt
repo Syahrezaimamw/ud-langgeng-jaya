@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://udlanggengjaya.my.id/sitemap.xml
+Sitemap: https://www.udlanggengjaya.my.id/sitemap.xml
