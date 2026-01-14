@@ -1,12 +1,22 @@
 import React, { useEffect, useState } from "react";
-import hero1 from '../assets/images/hero1.png';
-import hero2 from '../assets/images/hero2.jpg';
-import hero3 from '../assets/images/hero3.jpg';
+import hero1 from "../assets/images/hero1.png";
+import hero2 from "../assets/images/hero2.jpg";
+import hero3 from "../assets/images/hero3.jpg";
+
 const Hero = ({ text, lang }) => {
   const images = [
-      hero1,
-      hero2,
-      hero3
+    {
+      src: hero1,
+      alt: "Kitchen Set aluminium dan furnitur kayu berkualitas tinggi",
+    },
+    {
+      src: hero2,
+      alt: "Produksi kusen, pintu, tralis kayu & aluminium custom profesional",
+    },
+    {
+      src: hero3,
+      alt: "Rangka jendela & tralis alumunium untuk rumah dan bangunan",
+    },
   ];
 
   const [currentImage, setCurrentImage] = useState(0);
@@ -14,11 +24,11 @@ const Hero = ({ text, lang }) => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFade(false); // fade out
+      setFade(false);
 
       setTimeout(() => {
         setCurrentImage((prev) => (prev + 1) % images.length);
-        setFade(true); // fade in
+        setFade(true);
       }, 400);
     }, 2000);
 
@@ -26,18 +36,23 @@ const Hero = ({ text, lang }) => {
   }, []);
 
   return (
-    <section id="home" className="relative mt-11 md:mt-24 flex flex-col justify-center overflow-hidden bg-off-white">
-      <div className="container mx-auto px-6 lg:px-24 flex justify-between gap-16 items-center">
+    <section
+      id="home"
+      aria-label="Hero section UD Langgeng Jaya"
+      className="relative  mt-11 md:mt-24 flex flex-col justify-center overflow-hidden bg-off-white"
+    >
+      <div className="container max-w-7xl mx-auto px-6 lg:px-0 flex justify-between gap-16 items-center">
         
-        {/* Text */}
+        {/* Text Content */}
         <div className="max-w-xl py-20">
           <p className="text-gold font-bold uppercase tracking-[0.3em] text-[10px] mb-6">
             {text[lang].tagline}
           </p>
 
-          <h2 className="text-5xl md:text-6xl font-bold leading-[1.1] mb-8 text-charcoal">
+          {/* H1 — SEO UTAMA */}
+          <h1 className="text-5xl md:text-6xl font-bold leading-[1.1] mb-8 text-charcoal">
             {text[lang].title}
-          </h2>
+          </h1>
 
           <p className="text-silver-grey font-sans leading-relaxed mb-10 text-md md:text-lg">
             {text[lang].description}
@@ -46,7 +61,8 @@ const Hero = ({ text, lang }) => {
           <div className="flex items-center justify-between gap-8">
             <a
               href="#portfolio"
-              className="border-b-2  text-charcoal border-charcoal py-2 text-sm font-bold uppercase tracking-widest hover:text-muted-walnut hover:border-muted-walnut transition-all"
+              aria-label="Lihat portofolio hasil kerja kami"
+              className="border-b-2 text-charcoal border-charcoal py-2 text-sm font-bold uppercase tracking-widest hover:text-muted-walnut hover:border-muted-walnut transition-all"
             >
               {text[lang].cta}
             </a>
@@ -58,8 +74,10 @@ const Hero = ({ text, lang }) => {
         {/* Image Slider */}
         <div className="relative hidden md:block h-[500px] md:w-[600px] rounded-2xl overflow-hidden shadow-2xl">
           <img
-            src={images[currentImage]}
-            alt="Hero"
+            src={images[currentImage].src}
+            alt={images[currentImage].alt}
+            loading="eager"
+            fetchpriority="high"
             className={`
               w-full h-full object-cover
               transition-all duration-700 ease-in-out

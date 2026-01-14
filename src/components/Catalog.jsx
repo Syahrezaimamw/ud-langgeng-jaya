@@ -7,9 +7,6 @@ const Catalog = ({ text, lang }) => {
   const [showAll, setShowAll] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
 
-  // =============================
-  // FILTER LOGIC
-  // =============================
   const filteredItems = useMemo(() => {
     if (activeFilter === "all") return content.items;
     if (activeFilter === "kitchen")
@@ -25,36 +22,50 @@ const Catalog = ({ text, lang }) => {
 
   return (
     <section
+      id="portfolio"
+      aria-labelledby="catalog-title"
+      aria-describedby="catalog-desc"
       className="
         bg-thematic-joinery
         bg-[length:600px_600px]
         bg-center
         bg-repeat
-        relative py-32
+        relative py-29
         border-y border-gray-100
         overflow-hidden
       "
-      id="portfolio"
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-bookmatch-overlay pointer-events-none opacity-40"></div>
+      <div
+        className="absolute inset-0 bg-bookmatch-overlay pointer-events-none opacity-40"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-6">
+
+        {/* ================= HEADER ================= */}
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-6">
           <div>
-            <span className="text-muted-walnut font-bold uppercase tracking-widest text-[10px]">
+            <span
+              id="catalog-desc"
+              className="text-muted-walnut font-bold uppercase tracking-widest text-[10px]"
+            >
               {content.badge}
             </span>
-            <h2 className="text-4xl font-bold mt-4 text-charcoal">
+
+            <h2
+              id="catalog-title"
+              className="text-4xl font-bold mt-4 text-charcoal"
+            >
               {content.title}
             </h2>
           </div>
 
-          {/* =============================
-              FILTER BUTTONS
-          ============================= */}
-          <div className="flex gap-1 bg-white/80 backdrop-blur-xl p-1.5 rounded-full border border-gray-300/40 shadow-sm">
+          {/* ================= FILTER ================= */}
+          <nav
+            aria-label="Filter katalog produk"
+            className="flex gap-1 bg-white/80 backdrop-blur-xl p-1.5 rounded-full border border-gray-300/40 shadow-sm"
+          >
             {[
               { key: "all", label: content.filters.all },
               { key: "kitchen", label: content.filters.kitchen },
@@ -62,6 +73,8 @@ const Catalog = ({ text, lang }) => {
             ].map(btn => (
               <button
                 key={btn.key}
+                type="button"
+                aria-pressed={activeFilter === btn.key}
                 onClick={() => {
                   setActiveFilter(btn.key);
                   setShowAll(false);
@@ -80,15 +93,16 @@ const Catalog = ({ text, lang }) => {
                 {btn.label}
               </button>
             ))}
-          </div>
-        </div>
+          </nav>
+        </header>
 
-        {/* =============================
-            PORTFOLIO ITEMS
-        ============================= */}
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-10 space-y-10">
+        {/* ================= CATALOG ITEMS ================= */}
+        <ol
+          className="columns-1 md:columns-2 lg:columns-3 gap-10 space-y-10"
+          aria-label="Daftar produk dan portfolio"
+        >
           {displayedItems.map((item, index) => (
-            <div
+            <li
               key={index}
               className="
                 break-inside-avoid
@@ -104,44 +118,59 @@ const Catalog = ({ text, lang }) => {
                 transform hover:-translate-y-2
               "
             >
-              {/* Image */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="
-                    w-full h-[250px] object-cover
-                    grayscale
-                    group-hover:grayscale-0
-                    transition-all duration-700
-                    scale-105 group-hover:scale-100
-                  "
-                />
-              </div>
+              <article itemScope itemType="https://schema.org/Product">
+                {/* Image */}
+                <div className="relative overflow-hidden">
+                  <img
+                    src={item.img}
+                    alt={`${item.title} - ${item.tipe}`}
+                    loading="lazy"
+                    itemProp="image"
+                    className="
+                      w-full h-[250px] object-cover
+                      grayscale
+                      group-hover:grayscale-0
+                      transition-all duration-700
+                      scale-105 group-hover:scale-100
+                    "
+                  />
+                </div>
 
-              {/* Content */}
-              <div className="p-8 min-h-[222px] bg-white relative">
-                <span className="text-[10px] text-silver-grey uppercase tracking-widest">
-                  {item.tipe}
-                </span>
-                <h4 className="text-xl font-bold mt-2 text-charcoal">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-silver-grey font-sans mt-3">
-                  {item.description}
-                </p>
-              </div>
-            </div>
+                {/* Content */}
+                <div className="p-8 min-h-[222px] bg-white relative">
+                  <span
+                    className="text-[10px] text-silver-grey uppercase tracking-widest"
+                    itemProp="category"
+                  >
+                    {item.tipe}
+                  </span>
+
+                  <h3
+                    className="text-xl font-bold mt-2 text-charcoal"
+                    itemProp="name"
+                  >
+                    {item.title}
+                  </h3>
+
+                  <p
+                    className="text-sm text-silver-grey font-sans mt-3"
+                    itemProp="description"
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* =============================
-            SHOW MORE
-        ============================= */}
+        {/* ================= SHOW MORE ================= */}
         {filteredItems.length > LIMIT && (
           <div className="mt-20 text-center">
             <button
+              type="button"
               onClick={() => setShowAll(!showAll)}
+              aria-expanded={showAll}
               className="
                 text-xs font-bold uppercase tracking-widest
                 text-charcoal

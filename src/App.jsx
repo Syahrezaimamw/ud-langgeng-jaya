@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Process from "./components/Process";
@@ -372,7 +374,9 @@ const App = () => {
         "Bengkel kusen yang mengkhususkan diri dalam pembuatan pintu, jendela, furnitur custom, dan kitchen set. Berbasis di Indonesia, melayani pelanggan dengan kualitas terbaik sejak tahun 2005.",
 
       copyright:
-        "© 2024 UD Langgeng Jaya. Furnitur Berkualitas & Aluminium Industri.",
+        "© 2024 UD Langgeng Jaya. Kusen Furniture Kayu & Aluminium.",
+      since:
+        "UD Langgeng Jaya — Berdiri sejak 2012",
 
       location: {
         title: "Tempat Kami",
@@ -396,7 +400,9 @@ const App = () => {
         "A joinery workshop specializing in doors, windows, custom furniture, and kitchen sets. Based in Indonesia, delivering premium craftsmanship since 2005.",
 
       copyright:
-        "© 2024 UD Langgeng Jaya. Fine Furniture & Industrial Aluminum.",
+        "© 2024 UD Langgeng Jaya. Wooden & Aluminum Furniture Frames.",
+         since:
+        "UD Langgeng Jaya — Established since 2012",
 
       location: {
         title: "Our Location",
@@ -452,29 +458,41 @@ const App = () => {
   ],
 };
 
-  return (
-    <>
+ return (
+  <>
+    {/* ===== SEO HEAD ===== */}
+    <Helmet>
+      <title>
+        {lang === "id"
+          ? "UD Langgeng Jaya | Jasa Pembuatan Kusen, Pintu, Jendela, Furniture Kayu & Aluminium"
+          : "UD Langgeng Jaya | Services for Making Frames, Doors, Windows, Wood & Aluminum Furniture"}
+      </title>
 
+      <meta
+        name="description"
+        content={
+          lang === "id"
+            ? "UD Langgeng Jaya melayani pembuatan kusen, pintu, jendela, kitchen set, dan furniture kayu & aluminium."
+            : "UD Langgeng Jaya provides custom doors, windows, kitchen sets, and wood & aluminum furniture."
+        }
+      />
 
-      <div className="bg-background-light font-display text-charcoal antialiased">
+      <link rel="canonical" href="https://udlanggengjaya.my.id/" />
+    </Helmet>
 
-        {/* ================= NAVBAR ================= */}
-        <Navbar toggleLanguage={toggleLanguage} text={textnav} lang={lang} />
-        {/* ================= HERO ================= */}
-        <Hero text={texthero} lang={lang} />
-      
-<Kami text={textkami} lang={lang} />
-        {/* ================= PROCESS ================= */}
-        <Process text={textprocess} lang={lang} />
-        {/* ================= catalog ================= */}
-        <Catalog text={textcatalog} lang={lang} />
-        {/* ================= barang ================= */}
-        <Bahan text={textmaterials} lang={lang} />
+    {/* ===== UI LAMA KAMU (TIDAK BERUBAH) ===== */}
+    <div className="bg-background-light font-display text-charcoal antialiased">
+      <Navbar toggleLanguage={toggleLanguage} text={textnav} lang={lang} />
+      <Hero text={texthero} lang={lang} />
+      <Kami text={textkami} lang={lang} />
+      <Process text={textprocess} lang={lang} />
+      <Catalog text={textcatalog} lang={lang} />
+      <Bahan text={textmaterials} lang={lang} />
+      <Footer text={textfooter} lang={lang} />
+    </div>
+  </>
+);
 
-        <Footer text={textfooter} lang={lang} />
-      </div>
-    </>
-  );
 };
 
 export default App;

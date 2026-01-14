@@ -4,32 +4,43 @@ const Kami = ({ text, lang }) => {
   const data = text[lang];
 
   return (
-    <div className="relative w-full h-[420px] md:h-[400px]">
+    <section
+      id="about"
+      aria-label="Tentang UD Langgeng Jaya"
+      className="relative w-full h-[420px] md:h-[400px]"
+    >
       {/* Parallax Background */}
-      <div className="absolute inset-0 bg-fixed bg-center bg-cover bgg" />
+      <div
+        className="absolute inset-0 bg-fixed bg-center bg-cover bgg"
+        aria-hidden="true"
+      />
 
       {/* Overlay */}
-      <div className="absolute inset-0 flex items-center justify-center bg-black/50 font-merriweather">
-        <div className="max-w-8xl w-full  lg:px-24">
+      <div className="absolute  inset-0 flex items-center justify-center bg-black/50 font-merriweather">
+        <div className="max-w-8xl w-full lg:px-24">
+
+          {/* SECTION HEADING (SEO, boleh hidden secara visual) */}
+          <h2 className="sr-only">
+            Tentang UD Langgeng Jaya
+          </h2>
 
           {/* Cards */}
           <div
             className="
               flex gap-6
-              overflow-x-auto md:overflow-visible
+              overflow-x-auto  max-w-7xl mx-auto md:overflow-visible
               flex-nowrap md:flex-wrap
-              scroll-smooth 
+              scroll-smooth
               snap-x snap-mandatory
               pb-4
-              first:ps-6
-           
+              
             "
           >
             {data.map((e, i) => (
-              <div
+              <article
                 key={i}
                 className={`
-                  ${i === 2 ? "mr-6" : ""}
+                  ${i === 2 ? "mr-6 md:mr-0" : i === 0 ? "ml-6 md:ml-0" : ""}
                   snap-center
                   min-w-[85%] sm:min-w-[70%] md:min-w-0
                   md:flex-1
@@ -51,14 +62,14 @@ const Kami = ({ text, lang }) => {
 
                 {/* Content */}
                 <div>
-                  <h1 className="text-xl md:text-2xl font-bold text-white">
+                  <h3 className="text-xl md:text-2xl font-bold text-white">
                     {e.title}
-                  </h1>
+                  </h3>
                   <p className="mt-3 text-white/80 text-base md:text-lg leading-relaxed">
                     {e.description}
                   </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
@@ -69,7 +80,7 @@ const Kami = ({ text, lang }) => {
 
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

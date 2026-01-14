@@ -4,7 +4,7 @@ const Navbar = ({ toggleLanguage, text, lang }) => {
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const sections = ["home","process", "portfolio",  "materials"];
+    const sections = ["home", "process", "portfolio", "materials"];
 
     const onScroll = () => {
       const scrollPos = window.scrollY + 120;
@@ -21,7 +21,6 @@ const Navbar = ({ toggleLanguage, text, lang }) => {
         }
       });
 
-      // jika benar-benar di atas halaman
       if (window.scrollY < 50) {
         setActive("home");
       }
@@ -47,35 +46,65 @@ const Navbar = ({ toggleLanguage, text, lang }) => {
     <div className="relative max-w-7xl">
       <nav
         id="main-nav"
+        aria-label="Main navigation UD Langgeng Jaya"
         className="fixed top-0 left-0 w-full z-[100] px-4 lg:px-12 py-6 flex items-center justify-between bg-white/80 backdrop-blur"
       >
         <div className="flex items-center gap-10">
-          <a href="#home" className="flex items-center gap-3 group">
+          
+          {/* BRAND / LOGO */}
+          <a
+            href="#home"
+            aria-label="UD Langgeng Jaya - Kembali ke beranda"
+            className="flex items-center gap-3 group"
+          >
             <div className="size-11 flex items-center justify-center rounded-full border border-charcoal/20">
               <span className="font-bold">LJ</span>
             </div>
-            <h1 className="text-lg font-bold uppercase">UD Langgeng Jaya</h1>
+
+            {/* BUKAN h1 */}
+            <span className="text-lg font-bold uppercase">
+              UD Langgeng Jaya
+            </span>
           </a>
 
           {/* MENU */}
           <div className="hidden md:flex gap-8">
-            <a href="#home" className={linkClass("home")}>
+            <a
+              href="#home"
+              aria-label="Menu beranda"
+              aria-current={active === "home" ? "page" : undefined}
+              className={linkClass("home")}
+            >
               {text[lang].home}
               <span className={indicatorClass("home")} />
             </a>
-            <a href="#process" className={linkClass("process")}>
+
+            <a
+              href="#process"
+              aria-label="Proses pembuatan produk"
+              aria-current={active === "process" ? "page" : undefined}
+              className={linkClass("process")}
+            >
               {text[lang].process}
               <span className={indicatorClass("process")} />
             </a>
 
-            <a href="#portfolio" className={linkClass("portfolio")}>
+            <a
+              href="#portfolio"
+              aria-label="Portofolio hasil pekerjaan"
+              aria-current={active === "portfolio" ? "page" : undefined}
+              className={linkClass("portfolio")}
+            >
               {text[lang].portfolio}
               <span className={indicatorClass("portfolio")} />
             </a>
 
-            
-
-            <a href="#materials" className={linkClass("materials")}>
+            <a
+              href="#materials"
+              aria-label="Material dan bahan yang digunakan"
+              aria-current={active === "materials" ? "page" : undefined}
+              className={linkClass("materials")}
+            >
               {text[lang].materials}
               <span className={indicatorClass("materials")} />
             </a>
@@ -85,14 +114,12 @@ const Navbar = ({ toggleLanguage, text, lang }) => {
         {/* LANGUAGE SWITCH */}
         <button
           onClick={toggleLanguage}
+          aria-label="Ganti bahasa website"
           className="bg-charcoal text-gold text-[11px] font-bold uppercase px-4 md:px-8 py-3 rounded-full flex items-center gap-2 hover:opacity-90 transition"
         >
           {text[lang].button}
-          <span className="hidden md:inline">
-
           <span className="material-symbols-outlined hidden md:inline text-sm">
             swap_horiz
-          </span>
           </span>
         </button>
       </nav>
