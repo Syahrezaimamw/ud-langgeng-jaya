@@ -157,7 +157,7 @@ const App = () => {
         title: "Kitchen Set Industrial Kayu & Mint",
         description:
           "Kitchen Set dbergaya industrial yang menggabungkan material tahan lama.",
-                           price:"8000000-20000000"
+                           price:"12000000"
 
       },
       {
@@ -166,7 +166,7 @@ const App = () => {
         title: "Booth Modern ",
         description:
           "Konter booth komersial dengan desain terbuka dan pencahayaan neon merah doff",
-          price : "5000000-8000000"
+            price : "8000000"
       },
       {
         img: kitchen2,
@@ -174,7 +174,7 @@ const App = () => {
         title: "Kitchen Set Sudut Putih Bersih",
         description:
           "Desain letter L yang optimal, backsplash mozaik, menciptakan dapur modern dan rapi.",
-                          price:"8000000-20000000"
+                         price:"12000000"
 
       },
       {
@@ -183,7 +183,7 @@ const App = () => {
         title: "Kitchen Set Minimalis Modern",
         description:
           "Satu set dapur minimalis dengan finishing mengkilap yang bersih dan elegan.",
-          price:"8000000-20000000"
+         price:"12000000"
       },
       {
         img: display,
@@ -191,7 +191,7 @@ const App = () => {
         title: "Meja Kasir / Barista Retro",
         description:
           "Meja layanan unik dengan aksen lengkung (arch) dan pencahayaan hangat.",
-          price:"6000000-10000000"
+          price:"8000000"
       },
       {
         img: display1,
@@ -199,7 +199,7 @@ const App = () => {
         title: "Kios Simetris Minimalis",
         description:
           "Rak dinding dan ornamen kayu minimalis dengan susunan simetris yang menarik.",
-          price:"4000000-7000000",
+          price:"6000000"
       },
       {
         img: kabinet,
@@ -207,7 +207,7 @@ const App = () => {
         title: "Kabinet Bawah Tangga Modern",
         description:
           "Solusi penyimpanan cerdas di bawah tangga, desain kayu modern minimalis.",
-         price:"5000000-9000000",
+         price:"6000000",
       },
       {
         img: kabniet2,
@@ -215,7 +215,7 @@ const App = () => {
         title: "Kabinet Bawah Tangga Klasik",
         description:
           "Solusi penyimpanan cerdas di bawah tangga, desain kayu serat.",
-         price:"5000000-9000000",
+         price:"7000000",
       },
       {
         img: pintu,
@@ -223,7 +223,7 @@ const App = () => {
         title: "Kusen Pintu Jendela Kayu Solid",
         description:
           "Bahan kayu mentah berkualitas tinggi, siap finishing, untuk konstruksi rumah/bangunan.",
-        price:"400000-900000"
+        price:"800000"
       },
       {
         img: meja,
@@ -231,7 +231,7 @@ const App = () => {
         title: "Meja Bundar Kayu Klasik",
         description:
           "Meja kayu finishing glossy cokelat elegan, cocok untuk ruang makan mewah.",
-         price:"300000-800000",
+         price:"500000",
       },
       {
         img: tralis,
@@ -239,7 +239,7 @@ const App = () => {
         title: "Sekat Ruangan Industrial",
         description:
           "Pembatas ruangan besi hitam minimalis, cocok untuk kafe dan kantor.",
-           price:"500000-5000000",
+           price:"5000000",
       },
     ]
   },
@@ -261,7 +261,7 @@ const App = () => {
       title: "Industrial Wood & Mint Kitchen Set",
       description:
         "An industrial-style kitchen set combining durable materials with a distinctive modern color accent.",
-                           price:"8000000-20000000"
+                     price:"12000000"
 
     },
     {
@@ -270,7 +270,7 @@ const App = () => {
       title: "Modern Commercial Booth",
       description:
         "An open-concept commercial booth counter featuring a minimalist layout and matte red neon lighting.",
-                  price : "5000000-8000000"
+                  price : "8000000"
 
     },
     {
@@ -279,7 +279,7 @@ const App = () => {
       title: "Clean White L-Shaped Kitchen Set",
       description:
         "An efficient L-shaped kitchen design with mosaic backsplash, creating a clean and modern cooking space.",
-                          price:"8000000-20000000"
+                        price:"12000000"
 
     },
     {
@@ -288,7 +288,7 @@ const App = () => {
       title: "Modern Minimalist Kitchen Set",
       description:
         "A complete minimalist kitchen set with glossy finishing for a clean and elegant appearance.",
-                  price:"8000000-20000000"
+                   price:"12000000"
 
     },
     {
@@ -297,7 +297,7 @@ const App = () => {
       title: "Retro Cashier / Barista Counter",
       description:
         "A unique service counter with curved arch details and warm ambient lighting.",
-                  price:"6000000-10000000"
+          price:"8000000"
 
     },
     {
@@ -306,7 +306,7 @@ const App = () => {
       title: "Symmetrical Minimalist Kiosk",
       description:
         "Minimalist wooden wall shelving and ornaments arranged symmetrically for a visually balanced look.",
-       price:"4000000-7000000",
+          price:"6000000"
 
     },
     {
@@ -315,7 +315,7 @@ const App = () => {
       title: "Modern Under-Stair Storage Cabinet",
       description:
         "A smart under-stair storage solution featuring modern wooden design and clean lines.",
-                 price:"5000000-9000000",
+         price:"6000000",
 
     },
     {
@@ -324,7 +324,7 @@ const App = () => {
       title: "Clasic Under-Stair Wooden Cabinet",
       description:
         "A practical under-stair storage cabinet with visible wood grain for a natural interior touch.",
-         price:"5000000-9000000",
+         price:"7000000",
     },
     {
       img: pintu,
@@ -332,7 +332,7 @@ const App = () => {
       title: "Solid Wood Door & Window Frames",
       description:
         "High-quality raw solid wood materials prepared for finishing, ideal for residential and commercial construction.",
-        price:"400000-900000"
+        price:"800000"
     },
     {
       img: meja,
@@ -340,7 +340,7 @@ const App = () => {
       title: "Classic Round Wooden Table",
       description:
         "A classic round wooden table with elegant brown glossy finishing, perfect for luxury dining spaces.",
-         price:"300000-800000",
+         price:"500000",
     },
     {
       img: tralis,
@@ -348,7 +348,7 @@ const App = () => {
       title: "Industrial Room Divider",
       description:
         "Minimalist black metal room partition, ideal for cafés, offices, and modern interiors.",
-          price:"500000-5000000",
+          price:"5000000",
     },
   ]
 }
