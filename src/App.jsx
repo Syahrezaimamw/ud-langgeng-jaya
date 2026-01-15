@@ -497,7 +497,7 @@ const App = () => {
     "category": item.tipe,
     "offers": {
       "@type": "Offer",
-      "price": item.price,
+      "price": Number(item.price),
       "priceCurrency": "IDR",
       "availability": "https://schema.org/InStock"
     }

@@ -81,10 +81,9 @@ const Catalog = ({ text, lang }) => {
                   text-[10px] font-bold uppercase tracking-widest
                   px-6 py-2 rounded-full
                   transition-all duration-300 ease-out
-                  ${
-                    activeFilter === btn.key
-                      ? "bg-charcoal text-white shadow-md scale-105"
-                      : "text-silver-grey hover:text-charcoal hover:bg-white"
+                  ${activeFilter === btn.key
+                    ? "bg-charcoal text-white shadow-md scale-105"
+                    : "text-silver-grey hover:text-charcoal hover:bg-white"
                   }
                 `}
               >
@@ -116,40 +115,40 @@ const Catalog = ({ text, lang }) => {
                 transform hover:-translate-y-2
               "
             >
-           <article itemScope itemType="https://schema.org/Product">
-  {/* Image */}
-  <div className="relative overflow-hidden">
-    <img
-      src={item.img}
-      alt={`${item.title} - ${item.tipe}`}
-      loading="lazy"
-      itemProp="image"
-      className="w-full h-[250px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-    />
-  </div>
+              <article itemScope itemType="https://schema.org/Product">
+                {/* Image */}
+                <div className="relative overflow-hidden">
+                  <img
+                    src={item.img}
+                    alt={`${item.title} - ${item.tipe}`}
+                    loading="lazy"
+                    itemProp="image"
+                    className="w-full h-[250px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                  />
+                </div>
 
-  {/* Content */}
-  <div className="p-8 min-h-[222px] bg-white relative">
-    <span className="text-[10px] text-silver-grey uppercase tracking-widest" itemProp="category">
-      {item.tipe}
-    </span>
+                {/* Content */}
+                <div className="p-8 min-h-[222px] bg-white relative">
+                  <span className="text-[10px] text-silver-grey uppercase tracking-widest" itemProp="category">
+                    {item.tipe}
+                  </span>
 
-    <h3 className="text-xl font-bold mt-2 text-charcoal" itemProp="name">
-      {item.title}
-    </h3>
+                  <h3 className="text-xl font-bold mt-2 text-charcoal" itemProp="name">
+                    {item.title}
+                  </h3>
 
-    <p className="text-sm text-silver-grey font-sans mt-3" itemProp="description">
-      {item.description}
-    </p>
+                  <p className="text-sm text-silver-grey font-sans mt-3" itemProp="description">
+                    {item.description}
+                  </p>
 
-    {/* ===== Structured data minimal ===== */}
-    <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
-      <meta itemProp="price" content={item.price} />
-      <meta itemProp="priceCurrency" content="IDR" />
-      <link itemProp="availability" href="https://schema.org/InStock" />
-    </div>
-  </div>
-</article>
+                  {/* ===== Structured data minimal ===== */}
+                  <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
+                    <meta itemProp="price" content={item.price} />
+                    <meta itemProp="priceCurrency" content="IDR" />
+                    <link itemProp="availability" href="https://schema.org/InStock" />
+                  </div>
+                </div>
+              </article>
 
             </li>
           ))}
