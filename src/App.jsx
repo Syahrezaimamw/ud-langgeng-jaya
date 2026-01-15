@@ -508,7 +508,7 @@ const App = () => {
         }
       />
 
-      <link rel="canonical" href="https://udlanggengjaya.my.id/" />
+      <link rel="canonical" href="https://www.udlanggengjaya.my.id/" />
     </Helmet>
 
     {/* ===== UI LAMA KAMU (TIDAK BERUBAH) ===== */}
