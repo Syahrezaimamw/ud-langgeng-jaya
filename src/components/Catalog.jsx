@@ -7,6 +7,7 @@ const Catalog = ({ text, lang }) => {
   const [showAll, setShowAll] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
 
+  // Filter items berdasarkan activeFilter
   const filteredItems = useMemo(() => {
     if (activeFilter === "all") return content.items;
     if (activeFilter === "kitchen")
@@ -16,9 +17,7 @@ const Catalog = ({ text, lang }) => {
     return content.items;
   }, [activeFilter, content.items]);
 
-  const displayedItems = showAll
-    ? filteredItems
-    : filteredItems.slice(0, LIMIT);
+  const displayedItems = showAll ? filteredItems : filteredItems.slice(0, LIMIT);
 
   return (
     <section
@@ -30,7 +29,7 @@ const Catalog = ({ text, lang }) => {
         bg-[length:600px_600px]
         bg-center
         bg-repeat
-        relative py-29
+        relative py-28
         border-y border-gray-100
         overflow-hidden
       "
@@ -42,7 +41,6 @@ const Catalog = ({ text, lang }) => {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-
         {/* ================= HEADER ================= */}
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-6">
           <div>
@@ -69,8 +67,8 @@ const Catalog = ({ text, lang }) => {
             {[
               { key: "all", label: content.filters.all },
               { key: "kitchen", label: content.filters.kitchen },
-              { key: "furniture", label: content.filters.aluminum }
-            ].map(btn => (
+              { key: "furniture", label: content.filters.furniture } // <-- pastikan key ini sama dengan logika useMemo
+            ].map((btn) => (
               <button
                 key={btn.key}
                 type="button"
@@ -118,48 +116,41 @@ const Catalog = ({ text, lang }) => {
                 transform hover:-translate-y-2
               "
             >
-              <article itemScope itemType="https://schema.org/Product">
-                {/* Image */}
-                <div className="relative overflow-hidden">
-                  <img
-                    src={item.img}
-                    alt={`${item.title} - ${item.tipe}`}
-                    loading="lazy"
-                    itemProp="image"
-                    className="
-                      w-full h-[250px] object-cover
-                      grayscale
-                      group-hover:grayscale-0
-                      transition-all duration-700
-                      scale-105 group-hover:scale-100
-                    "
-                  />
-                </div>
+           <article itemScope itemType="https://schema.org/Product">
+  {/* Image */}
+  <div className="relative overflow-hidden">
+    <img
+      src={item.img}
+      alt={`${item.title} - ${item.tipe}`}
+      loading="lazy"
+      itemProp="image"
+      className="w-full h-[250px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+    />
+  </div>
 
-                {/* Content */}
-                <div className="p-8 min-h-[222px] bg-white relative">
-                  <span
-                    className="text-[10px] text-silver-grey uppercase tracking-widest"
-                    itemProp="category"
-                  >
-                    {item.tipe}
-                  </span>
+  {/* Content */}
+  <div className="p-8 min-h-[222px] bg-white relative">
+    <span className="text-[10px] text-silver-grey uppercase tracking-widest" itemProp="category">
+      {item.tipe}
+    </span>
 
-                  <h3
-                    className="text-xl font-bold mt-2 text-charcoal"
-                    itemProp="name"
-                  >
-                    {item.title}
-                  </h3>
+    <h3 className="text-xl font-bold mt-2 text-charcoal" itemProp="name">
+      {item.title}
+    </h3>
 
-                  <p
-                    className="text-sm text-silver-grey font-sans mt-3"
-                    itemProp="description"
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+    <p className="text-sm text-silver-grey font-sans mt-3" itemProp="description">
+      {item.description}
+    </p>
+
+    {/* ===== Structured data minimal ===== */}
+    <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
+      <meta itemProp="price" content={item.price || "0"} />
+      <meta itemProp="priceCurrency" content="IDR" />
+      <link itemProp="availability" href="https://schema.org/InStock" />
+    </div>
+  </div>
+</article>
+
             </li>
           ))}
         </ol>

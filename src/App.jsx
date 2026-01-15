@@ -148,7 +148,7 @@ const App = () => {
     filters: {
       all: "Semua",
       kitchen: "Dapur",
-      aluminum: "Furnitur",
+      furniture: "Furnitur",
     },
     items: [
       {
@@ -239,7 +239,7 @@ const App = () => {
   filters: {
     all: "All",
     kitchen: "Kitchen",
-    aluminum: "Furniture",
+    furniture: "Furniture",
   },
   items: [
     {
