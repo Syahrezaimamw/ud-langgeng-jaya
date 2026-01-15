@@ -488,40 +488,62 @@ const App = () => {
     },
   ],
 };
-
+ const productJsonLD = textcatalog[lang].items.map((item) => ({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": item.title,
+    "image": item.img,
+    "description": item.description,
+    "category": item.tipe,
+    "offers": {
+      "@type": "Offer",
+      "price": item.price,
+      "priceCurrency": "IDR",
+      "availability": "https://schema.org/InStock"
+    }
+  }));
  return (
-  <>
-    {/* ===== SEO HEAD ===== */}
-    <Helmet>
-      <title>
-        {lang === "id"
-          ? "UD Langgeng Jaya | Jasa Pembuatan Kusen, Pintu, Jendela, Furniture Kayu & Aluminium"
-          : "UD Langgeng Jaya | Services for Making Frames, Doors, Windows, Wood & Aluminum Furniture"}
-      </title>
+ <>
+      {/* ===== SEO HEAD ===== */}
+      <Helmet>
+        <title>
+          {lang === "id"
+            ? "UD Langgeng Jaya | Jasa Pembuatan Kusen, Pintu, Jendela, Furniture Kayu & Aluminium"
+            : "UD Langgeng Jaya | Services for Making Frames, Doors, Windows, Wood & Aluminum Furniture"}
+        </title>
 
-      <meta
-        name="description"
-        content={
-          lang === "id"
-            ? "UD Langgeng Jaya melayani pembuatan kusen, pintu, jendela, kitchen set, dan furniture kayu & aluminium."
-            : "UD Langgeng Jaya provides custom doors, windows, kitchen sets, and wood & aluminum furniture."
-        }
-      />
+        <meta
+          name="description"
+          content={
+            lang === "id"
+              ? "UD Langgeng Jaya melayani pembuatan kusen, pintu, jendela, kitchen set, dan furniture kayu & aluminium."
+              : "UD Langgeng Jaya provides custom doors, windows, kitchen sets, and wood & aluminum furniture."
+          }
+        />
 
-      <link rel="canonical" href="https://www.udlanggengjaya.my.id/" />
-    </Helmet>
+        <link rel="canonical" href="https://www.udlanggengjaya.my.id/" />
 
-    {/* ===== UI LAMA KAMU (TIDAK BERUBAH) ===== */}
-    <div className="bg-background-light font-display text-charcoal antialiased">
-      <Navbar toggleLanguage={toggleLanguage} text={textnav} lang={lang} />
-      <Hero text={texthero} lang={lang} />
-      <Kami text={textkami} lang={lang} />
-      <Process text={textprocess} lang={lang} />
-      <Catalog text={textcatalog} lang={lang} />
-      <Bahan text={textmaterials} lang={lang} />
-      <Footer text={textfooter} lang={lang} />
-    </div>
-  </>
+        {/* JSON-LD Produk */}
+        {productJsonLD.map((product, index) => (
+          <script
+            key={index}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }}
+          />
+        ))}
+      </Helmet>
+
+      {/* ===== UI ===== */}
+      <div className="bg-background-light font-display text-charcoal antialiased">
+        <Navbar toggleLanguage={toggleLanguage} text={textnav} lang={lang} />
+        <Hero text={texthero} lang={lang} />
+        <Kami text={textkami} lang={lang} />
+        <Process text={textprocess} lang={lang} />
+        <Catalog text={textcatalog} lang={lang} />
+        <Bahan text={textmaterials} lang={lang} />
+        <Footer text={textfooter} lang={lang} />
+      </div>
+    </>
 );
 
 };
