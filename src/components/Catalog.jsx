@@ -144,7 +144,7 @@ const Catalog = ({ text, lang }) => {
 
     {/* ===== Structured data minimal ===== */}
     <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
-      <meta itemProp="price" content={item.price || "0"} />
+      <meta itemProp="price" content={item.price} />
       <meta itemProp="priceCurrency" content="IDR" />
       <link itemProp="availability" href="https://schema.org/InStock" />
     </div>
